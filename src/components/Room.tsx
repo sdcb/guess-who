@@ -221,7 +221,7 @@ function Game({ code, view, send, toast }: GameProps) {
           onTap={tapCard}
         />
         </div>
-        <p className="text-center text-xs text-muted">点卡片可以倒下 / 立起，对方能看到你倒了哪些</p>
+        <p className="text-center text-xs text-muted">点卡片可以倒下 / 立起，对方只能看到你牌背的倒牌情况</p>
       </section>
 
       <aside className="space-y-3">
@@ -247,7 +247,7 @@ function Game({ code, view, send, toast }: GameProps) {
             {opp.name} 的面板 · 还立着 {opp.upCount} 张
           </h3>
           <div className="mx-auto max-w-72 pt-2">
-            <Board items={theme.items} down={opp.down} readOnly tone="theirs" />
+            <Board items={theme.items} down={opp.down} readOnly hideFaces={view.phase !== 'over'} tone="theirs" />
           </div>
         </div>
         <div className="rounded-2xl bg-panel p-4 shadow-sm ring-1 ring-line">

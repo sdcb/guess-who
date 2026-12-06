@@ -17,6 +17,8 @@
   --color-base-edge: #1f665e;
   --color-base-2: #c76a3a;
   --color-base-2-edge: #8f4724;
+  --color-card-back: #9e4422;
+  --color-card-back-edge: #f5ede0;
 }
 
 .dark {
@@ -33,6 +35,8 @@
   --color-base-edge: #134640;
   --color-base-2: #9b4f2a;
   --color-base-2-edge: #66321a;
+  --color-card-back: #783319;
+  --color-card-back-edge: #d8cebe;
   color-scheme: dark;
 }
 
@@ -94,6 +98,7 @@ body {
 .card3d {
   position: absolute;
   inset: auto 0 0;
+  width: 100%;
   transform-origin: 50% 100%;
   /* 抵消底座倾斜 = 竖直立着 */
   transform: rotateX(calc(-1 * var(--tilt)));
@@ -120,6 +125,9 @@ body {
   transition:
     filter 0.4s,
     opacity 0.4s;
+}
+.card-face.card-back {
+  background: var(--color-card-back-edge);
 }
 .card-name {
   background: var(--color-accent-2);
