@@ -32,6 +32,7 @@ export function Lobby({ joinCode, name, onName }: Props) {
   }
 
   const create = async () => {
+    if (busy) return
     if (!commitName()) return
     setBusy(true)
     setError(null)
@@ -54,6 +55,7 @@ export function Lobby({ joinCode, name, onName }: Props) {
     navigate(`/r/${c}`)
   }
 
+  const hasCode = code.trim().length > 0
   const preview = [faces.items[1], faces.items[4], faces.items[18], faces.items[3], faces.items[16]]
 
   return (
@@ -75,7 +77,7 @@ export function Lobby({ joinCode, name, onName }: Props) {
         className="mt-8 space-y-4 rounded-2xl bg-panel p-5 shadow-sm ring-1 ring-line"
         onSubmit={(e) => {
           e.preventDefault()
-          if (joinCode) join()
+          if (joinCode || hasCode) join()
           else create()
         }}
       >
@@ -91,13 +93,15 @@ export function Lobby({ joinCode, name, onName }: Props) {
         </label>
 
         {joinCode ? (
-          <button className="w-full rounded-lg bg-accent py-3 font-semibold text-white active:bg-accent-2">
+          <button type="submit" className="w-full rounded-lg bg-accent py-3 font-semibold text-white active:bg-accent-2">
             加入房间 {joinCode}
           </button>
         ) : (
           <>
             <button
+              type={hasCode ? 'button' : 'submit'}
               disabled={busy}
+              onClick={hasCode ? create : undefined}
               className="w-full rounded-lg bg-accent py-3 font-semibold text-white active:bg-accent-2 disabled:opacity-60"
             >
               {busy ? '创建中…' : '创建房间'}
@@ -114,11 +118,18 @@ export function Lobby({ joinCode, name, onName }: Props) {
                 maxLength={CODE_LENGTH}
                 placeholder="ABC234"
                 autoCapitalize="characters"
+                enterKeyHint="go"
                 onChange={(e) => setCode(e.target.value.toUpperCase())}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+                    e.preventDefault()
+                    join()
+                  }
+                }}
               />
               <button
-                type="button"
-                onClick={join}
+                type={hasCode ? 'submit' : 'button'}
+                onClick={hasCode ? undefined : join}
                 className="rounded-lg border border-accent px-5 font-semibold text-accent active:bg-accent/10"
               >
                 加入
